@@ -57,6 +57,13 @@ analytics.html %} {% include /comments-providers/scripts.html %}
                (alt ? alt : "") +
                '"></a>',
          ).append($img.clone());
+
+         // Ausgerichtete Bilder nur verlinken, sonst geht das Umfließen verloren
+         if ($img.is(".align-left, .align-right, .align-center")) {
+            $img.replaceWith($link);
+            return;
+         }
+
          var $figure = $("<figure></figure>").append($link);
 
          if (alt) {
