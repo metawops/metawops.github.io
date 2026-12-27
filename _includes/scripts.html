@@ -58,13 +58,17 @@ analytics.html %} {% include /comments-providers/scripts.html %}
                '"></a>',
          ).append($img.clone());
 
-         // Ausgerichtete Bilder nur verlinken, sonst geht das Umfließen verloren
-         if ($img.is(".align-left, .align-right, .align-center")) {
-            $img.replaceWith($link);
-            return;
-         }
-
          var $figure = $("<figure></figure>").append($link);
+
+         // Bei ausgerichteten Bildern gehören Klasse und Abstände an die figure:
+         // So umfließt der Text Bild samt Unterschrift, und der Hover-Schatten
+         // liegt direkt am Bild.
+         if ($img.is(".align-left, .align-right, .align-center")) {
+            $figure
+               .attr({ class: $img.attr("class"), style: $img.attr("style") })
+               .css({ display: "block", width: "fit-content", marginBottom: 0 });
+            $link.children("img").removeAttr("class style");
+         }
 
          if (alt) {
             $figure.append("<figcaption>" + alt + "</figcaption>");
